@@ -108,6 +108,7 @@ footer .wrap { display: grid; gap: 6px; }
   <div role="tablist" aria-label="Kiosk sections">
     <button role="tab" id="t-ask" aria-controls="p-ask" aria-selected="true" type="button">Ask a question</button>
     <button role="tab" id="t-plan" aria-controls="p-plan" aria-selected="false" tabindex="-1" type="button">Plan my visit</button>
+    <button role="tab" id="t-talk" aria-controls="p-talk" aria-selected="false" tabindex="-1" type="button">Talk to a person</button>
     <button role="tab" id="t-call" aria-controls="p-call" aria-selected="false" tabindex="-1" type="button">Who do I call?</button>
     <button role="tab" id="t-about" aria-controls="p-about" aria-selected="false" tabindex="-1" type="button">About</button>
   </div>
@@ -130,6 +131,10 @@ footer .wrap { display: grid; gap: 6px; }
     <label for="own">Add your own question for the visit (optional)</label>
     <input type="text" id="own" maxlength="300" autocomplete="off" placeholder="e.g. What did the municipal well testing find?" style="width:100%">
     <div class="result" id="planOut" aria-live="polite"></div>
+  </div>
+
+  <div role="tabpanel" id="p-talk" aria-labelledby="t-talk" hidden>
+    <p class="banner"><b>Under construction.</b> A way to ask a library staff member to reply to you is planned, but it is not built and does not work yet. For now, a librarian can help you in person, and the Who do I call? tab lists other contacts.</p>
   </div>
 
   <div role="tabpanel" id="p-call" aria-labelledby="t-call" hidden>
@@ -352,7 +357,7 @@ footer .wrap { display: grid; gap: 6px; }
   function html(el, s) { el.innerHTML = s; }
 
   /* tabs */
-  var tabs = ["ask", "plan", "call", "about"];
+  var tabs = ["ask", "plan", "talk", "call", "about"];
   function selectTab(name) {
     tabs.forEach(function (t) {
       var on = t === name;
